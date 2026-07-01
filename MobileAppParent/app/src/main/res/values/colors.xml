@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ===== PALETTE PRINCIPALE (Bleu Institutionnel) ===== -->
+    <color name="blue_primary">#1565C0</color>       <!-- Bleu profond -->
+    <color name="blue_light">#1E88E5</color>         <!-- Bleu moyen -->
+    <color name="blue_accent">#42A5F5</color>        <!-- Bleu clair -->
+    <color name="blue_glow">#1A3A6B</color>          <!-- Bleu sombre -->
+
+    <!-- ===== FOND DARK MODE ===== -->
+    <color name="dark_bg_primary">#0A0E1A</color>    <!-- Fond principal très sombre -->
+    <color name="dark_bg_secondary">#111827</color>  <!-- Fond cards -->
+    <color name="dark_bg_tertiary">#1C2333</color>   <!-- Fond éléments secondaires -->
+    <color name="dark_surface">#162032</color>       <!-- Surface légèrement bleutée -->
+    <color name="dark_card">#1A2540</color>          <!-- Cards avec teinte bleue -->
+
+    <!-- ===== TEXTES ===== -->
+    <color name="text_primary">#FFFFFF</color>       <!-- Blanc pur -->
+    <color name="text_secondary">#B0BEC5</color>     <!-- Gris bleuté -->
+    <color name="text_hint">#546E7A</color>          <!-- Gris foncé -->
+    <color name="text_on_primary">#FFFFFF</color>    <!-- Texte sur fond bleu -->
+
+    <!-- ===== ÉTATS ===== -->
+    <color name="success">#00C853</color>            <!-- Vert succès -->
+    <color name="success_bg">#0A2A1A</color>         <!-- Fond badge succès -->
+    <color name="error">#EF5350</color>              <!-- Rouge erreur -->
+    <color name="error_bg">#2A0A0A</color>           <!-- Fond badge erreur -->
+    <color name="warning">#FFB300</color>            <!-- Orange avertissement -->
+    <color name="warning_bg">#2A1E00</color>         <!-- Fond badge warning -->
+
+    <!-- ===== DÉGRADÉS (utilisés via code) ===== -->
+    <color name="gradient_start">#0D47A1</color>    <!-- Début dégradé bleu -->
+    <color name="gradient_end">#1565C0</color>       <!-- Fin dégradé bleu -->
+
+    <!-- ===== SÉPARATEURS ===== -->
+    <color name="divider">#1E2D45</color>            <!-- Ligne séparatrice -->
+    <color name="border">#243354</color>             <!-- Bordures cards -->
+
+    <!-- ===== BOTTOM NAVIGATION ===== -->
+    <color name="nav_selected">#42A5F5</color>       <!-- Onglet actif -->
+    <color name="nav_unselected">#546E7A</color>     <!-- Onglet inactif -->
+    <color name="nav_background">#0D1626</color>     <!-- Fond barre navigation -->
+
+    <!-- ===== BADGES ===== -->
+    <color name="badge_bg">#EF5350</color>           <!-- Fond badge notification -->
+    <color name="badge_text">#FFFFFF</color>         <!-- Texte badge -->
+
+    <!-- ===== TRANSPARENT ===== -->
+    <color name="transparent">#00000000</color>
+
+    <color name="ic_launcher_background">#1A3A5C</color>
+</resources>
