@@ -48,8 +48,7 @@ fun DashboardScreen(
     val logoutState by profileViewModel.logoutState.collectAsStateWithLifecycle()
     val parentInfo by profileViewModel.parentInfo.collectAsStateWithLifecycle()
     val nonLues by notificationViewModel.nonLues.collectAsStateWithLifecycle()
-
-    // ✅ UN SEUL LaunchedEffect pour charger TOUT au démarrage
+    // chargement au démarrage
     LaunchedEffect(Unit) {
         viewModel.fetchEnfants()
         notificationViewModel.fetchNotifications()
@@ -141,7 +140,7 @@ fun DashboardScreen(
                         contentPadding = PaddingValues(16.dp),
                         verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
-                        // ✅ MESSAGE D'ACCUEIL
+                        // Message d'accueil
                         item {
                             Card(
                                 modifier = Modifier.fillMaxWidth(),
@@ -170,7 +169,7 @@ fun DashboardScreen(
                             }
                         }
 
-                        // ✅ TITRE SECTION
+                        // section du titre
                         item {
                             Text(
                                 text = "VOS ENFANTS INSCRITS",
@@ -210,7 +209,6 @@ fun DashboardScreen(
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                                     ) {
-                                        // ✅ PHOTO DE L'ENFANT
                                         Box(
                                             modifier = Modifier
                                                 .size(48.dp)
@@ -238,7 +236,7 @@ fun DashboardScreen(
                                             }
                                         }
 
-                                        // ✅ INFOS DE L'ENFANT
+                                        // Les informations de l'enfant
                                         Column(
                                             modifier = Modifier.weight(1f)
                                         ) {
@@ -271,7 +269,6 @@ fun DashboardScreen(
                                             )
                                         }
 
-                                        // ✅ FLÈCHE
                                         Icon(
                                             imageVector = Icons.Default.KeyboardArrowRight,
                                             contentDescription = null,

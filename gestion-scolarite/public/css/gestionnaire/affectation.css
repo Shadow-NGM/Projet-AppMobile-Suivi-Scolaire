@@ -1,0 +1,144 @@
+/* --- Formulaire d'affectation --- */
+.aff-card {
+    max-width: 650px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eef2f5;
+}
+
+.aff-title {
+    margin-top: 0;
+    margin-bottom: 5px;
+    color: #2c3e50;
+    font-size: 22px;
+}
+
+.aff-subtitle {
+    color: #7f8c8d;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.aff-group {
+    margin-bottom: 20px;
+}
+
+.aff-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #4a5568;
+    font-size: 14px;
+}
+
+.aff-control {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #2d3748;
+    box-sizing: border-box;
+    background-color: #fff;
+}
+
+.aff-control:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+/* Zone Checkbox Titulaire */
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    font-size: 14px;
+    color: #2d3748;
+    font-weight: 500;
+}
+
+.checkbox-container input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.aff-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #edf2f7;
+}
+
+.btn-aff-submit {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 11px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.btn-aff-submit:hover { background-color: #2980b9; }
+
+.btn-aff-cancel {
+    background-color: #95a5a6;
+    color: white;
+    text-decoration: none;
+    padding: 11px 24px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* --- Badges Spécifiques à l'Index --- */
+.badge-titulaire {
+    background-color: #e8f8f5;
+    color: #1abc9c;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    border: 1px solid #a3e4d7;
+}
+
+.badge-intervenant {
+    background-color: #fef9e7;
+    color: #f39c12;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    border: 1px solid #fdebd0;
+}
+
+.badge-annee {
+    background-color: #f4f6f7;
+    color: #7f8c8d;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.btn-aff-delete {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-aff-delete:hover { background-color: #c0392b; }

@@ -13,19 +13,14 @@ import kotlinx.coroutines.launch
 
 class AnnoncesViewModel(private val repository: ParentRepository) : ViewModel() {
 
-    // ✅ Initialiser à null (pas chargé)
     private val _annoncesState = MutableStateFlow<Resource<AnnoncesResponse>?>(null)
     val annoncesState: StateFlow<Resource<AnnoncesResponse>?> = _annoncesState.asStateFlow()
 
     private val _actionState = MutableStateFlow<Resource<MessageResponse>?>(null)
     val actionState: StateFlow<Resource<MessageResponse>?> = _actionState.asStateFlow()
 
-    // ❌ SUPPRIME LE BLOC init
-    // init {
-    //     fetchAnnonces()
-    // }
 
-    // ✅ Fonction explicite pour charger les annonces
+    //  Fonction explicite pour charger les annonces
     fun fetchAnnonces() {
         _annoncesState.value = Resource.Loading
         viewModelScope.launch {

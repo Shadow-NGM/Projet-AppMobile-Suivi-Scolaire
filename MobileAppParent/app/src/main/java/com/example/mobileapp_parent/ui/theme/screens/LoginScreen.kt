@@ -37,7 +37,7 @@ fun LoginScreen(
             is Resource.Success -> {
                 val body = state.data
                 if (!body.passwordChanged) {
-                    // ✅ Première connexion → isFirstLogin = true
+                    // Pour la  première connexion : isFirstLogin = true
                     navController.navigate(Screen.ChangePassword.createRoute(true)) {
                         popUpTo(Screen.Login.route) { inclusive = true }
                     }

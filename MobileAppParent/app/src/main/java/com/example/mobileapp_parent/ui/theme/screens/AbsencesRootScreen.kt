@@ -80,7 +80,7 @@ fun AbsencesRootScreen(
                             contentPadding = PaddingValues(16.dp),
                             verticalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
-                            // ✅ Statistiques globales
+                            // Statistiques globales
                             item {
                                 val total = data.size
                                 val justifiees = data.count { it.justifie }
@@ -118,7 +118,7 @@ fun AbsencesRootScreen(
                                 }
                             }
 
-                            // ✅ Absences par enfant
+                            // Absences par enfant
                             groupedAbsences.forEach { (eleve, absences) ->
                                 item {
                                     Card(

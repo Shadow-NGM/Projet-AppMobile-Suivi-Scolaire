@@ -5,11 +5,6 @@ plugins {
 
 android {
     namespace = "com.example.mobileapp_parent"
-//    compileSdk {
-//        version = release(36) {
-//            minorApiLevel = 1
-//        }
-//    }
     compileSdk = 37
 
     defaultConfig {

@@ -28,7 +28,7 @@ class DashboardViewModel(
     // ================================
 
     /**
-     * Charger la liste des enfants du parent
+     * On Charge la liste des enfants du parent
      */
     fun fetchEnfants() {
         _enfantsState.value = Resource.Loading
@@ -47,7 +47,7 @@ class DashboardViewModel(
     }
 
     /**
-     * Charger le résumé d'un enfant pour un trimestre donné
+     * On charge le résumé d'un enfant pour un trimestre donné
      * @param eleveId ID de l'élève
      * @param trimestre Numéro du trimestre (1, 2, 3)
      */

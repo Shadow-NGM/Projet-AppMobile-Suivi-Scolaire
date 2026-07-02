@@ -30,26 +30,20 @@ fun DetailsEnfantScreen(
     viewModel: DashboardViewModel,
     eleveId: Int
 ) {
-    // ================================
-    // ÉTATS LOCAUX
-    // ================================
+
     val context = LocalContext.current
     val resumeState by viewModel.resumeState.collectAsStateWithLifecycle()
 
-    // ✅ Trimestre sélectionné (défaut: 1)
+    // Le trimestre sélectionné (défaut: 1)
     var selectedTrimestre by remember { mutableStateOf(1) }
 
-    // ================================
-    // CHARGEMENT DES DONNÉES
-    // ================================
-    // ✅ Recharger quand l'élève ou le trimestre change
+
+    // Rechargement lorsque l'élève ou le trimestre change
     LaunchedEffect(eleveId, selectedTrimestre) {
         viewModel.fetchResumeEnfant(eleveId, selectedTrimestre)
     }
 
-    // ================================
-    // UI
-    // ================================
+
     Scaffold(
         topBar = {
             TopBar(
@@ -64,14 +58,12 @@ fun DetailsEnfantScreen(
                 .padding(paddingValues)
         ) {
             when (resumeState) {
-                // --- CHARGEMENT ---
                 is Resource.Loading -> {
                     CircularProgressIndicator(
                         modifier = Modifier.align(Alignment.Center)
                     )
                 }
 
-                // --- ERREUR ---
                 is Resource.Error -> {
                     Text(
                         text = (resumeState as Resource.Error).message,
@@ -82,7 +74,6 @@ fun DetailsEnfantScreen(
                     )
                 }
 
-                // --- SUCCÈS ---
                 is Resource.Success -> {
                     val resumeData = (resumeState as Resource.Success).data.data
                     val student = resumeData.eleve
@@ -96,7 +87,7 @@ fun DetailsEnfantScreen(
                         verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
                         // --------------------------------------------
-                        // 1. CARTE ÉLÈVE AVEC PHOTO
+                        //  L'eleve avec son card
                         // --------------------------------------------
                         Card(modifier = Modifier.fillMaxWidth()) {
                             Row(
@@ -148,7 +139,7 @@ fun DetailsEnfantScreen(
                         }
 
                         // --------------------------------------------
-                        // 2. SÉLECTEUR DE TRIMESTRE
+                        // Le sélecteur de trimestre
                         // --------------------------------------------
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -175,7 +166,7 @@ fun DetailsEnfantScreen(
                         }
 
                         // --------------------------------------------
-                        // 3. STATISTIQUES
+                        //  Les statistiques
                         // --------------------------------------------
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -240,7 +231,7 @@ fun DetailsEnfantScreen(
                         }
 
                         // --------------------------------------------
-                        // 4. BOUTONS DE NAVIGATION
+                        // Boutons de navigation
                         // --------------------------------------------
                         Text(
                             "Consulter les modules",
@@ -272,7 +263,7 @@ fun DetailsEnfantScreen(
                         }
 
                         // --------------------------------------------
-                        // 5. DERNIÈRES NOTES
+                        // Les dernières notes
                         // --------------------------------------------
                         Text(
                             "Dernières évaluations",
@@ -314,9 +305,9 @@ fun DetailsEnfantScreen(
                     }
                 }
 
-                // --- ÉTAT INITIAL ---
+                // --- Etat initial ---
                 null -> {
-                    // Ne rien afficher
+                    // On n'affiche rien
                 }
             }
         }

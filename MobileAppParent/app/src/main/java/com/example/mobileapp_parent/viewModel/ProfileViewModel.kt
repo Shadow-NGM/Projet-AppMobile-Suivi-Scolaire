@@ -19,9 +19,6 @@ class ProfileViewModel(
     private val repository: ParentRepository
 ) : ViewModel() {
 
-    // ================================
-    // ÉTATS
-    // ================================
     private val _passwordChangeState = MutableStateFlow<Resource<MessageResponse>?>(null)
     val passwordChangeState: StateFlow<Resource<MessageResponse>?> = _passwordChangeState.asStateFlow()
 
@@ -53,7 +50,7 @@ class ProfileViewModel(
     // ================================
 
     /**
-     * Charger les informations du parent
+     * Fonction de Chargement des informations du parent
      */
     fun fetchParentInfo() {
         _parentInfoState.value = Resource.Loading
@@ -74,7 +71,7 @@ class ProfileViewModel(
     }
 
     /**
-     * Pour la PREMIÈRE CONNEXION : changer le mot de passe sans ancien mot de passe
+     * Fonction de changement du mot de passe
      */
     fun updatePassword() {
         val current = currentPasswordInput.value.trim()
@@ -95,7 +92,6 @@ class ProfileViewModel(
 
         viewModelScope.launch {
             try {
-                // Pour la première connexion, on envoie un ancien mot de passe vide
                 val request = ChangePasswordRequest(
                     currentPassword = current,      //
                     newPassword = new,
@@ -118,7 +114,7 @@ class ProfileViewModel(
     }
 
     /**
-     *  Pour le CHANGEMENT VOLONTAIRE : changer le mot de passe avec ancien mot de passe
+     *  Cette fonction permet le changement volontaire du mot de passe
      */
     fun updatePasswordWithCurrent() {
         val current = currentPasswordInput.value.trim()
@@ -140,7 +136,7 @@ class ProfileViewModel(
         viewModelScope.launch {
             try {
                 val request = ChangePasswordRequest(
-                    currentPassword = current,   // ✅ Utiliser les noms des paramètres
+                    currentPassword = current,
                     newPassword = new,
                     newPasswordConfirmation = confirm
                 )
@@ -162,7 +158,7 @@ class ProfileViewModel(
     }
 
     /**
-     * Déconnexion
+     * Fonction de déconnexion
      */
     fun logout(context: Context) {
         _logoutState.value = Resource.Loading
@@ -183,7 +179,7 @@ class ProfileViewModel(
     }
 
     /**
-     * Extraction du message d'erreur JSON
+     *  Fonction d'extraction du message d'erreur JSON
      */
     private fun parseErrorMessage(errorBody: String?): String? {
         return try {

@@ -1,0 +1,198 @@
+/* --- Conteneurs Globaux --- */
+.eleve-container {
+    margin-top: 15px;
+}
+
+.eleve-card {
+    max-width: 750px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eef2f5;
+}
+
+/* --- Typographie et Formulaires --- */
+.eleve-title {
+    margin-top: 0;
+    margin-bottom: 5px;
+    color: #2c3e50;
+    font-size: 22px;
+}
+
+.eleve-subtitle {
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.eleve-section-title {
+    border-bottom: 1px solid #edf2f7;
+    padding-bottom: 6px;
+    color: #2c3e50;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Grilles flexibles sans style inline */
+.eleve-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #4a5568;
+    font-size: 14px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #2d3748;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+/* --- Blocs d'alertes d'erreurs --- */
+.error-box {
+    background-color: #fde8e8;
+    color: #c53030;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    border: 1px solid #f8b4b4;
+}
+
+.error-list {
+    margin: 0;
+    padding-left: 20px;
+}
+
+/* --- Tableaux et Listes (Index) --- */
+.avatar-table {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #3498db;
+    vertical-align: middle;
+}
+
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.status-actif { background-color: #e6f4ea; color: #137333; }
+.status-exclu { background-color: #fce8e6; color: #c5221f; }
+.status-transfere { background-color: #fef7e0; color: #b06000; }
+
+/* --- Profil / Fiche Détails (Show) --- */
+.profile-header {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    border-bottom: 2px solid #f1f2f6;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.profile-avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 3px solid #cbd5e0;
+}
+
+.profile-info h1 {
+    margin: 0 0 5px 0;
+    font-size: 24px;
+    color: #2c3e50;
+}
+
+.profile-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.meta-box h4 {
+    margin: 0 0 8px 0;
+    color: #7f8c8d;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.meta-box p {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+/* --- Boutons et Actions --- */
+.form-actions {
+    margin-top: 30px;
+    border-top: 1px solid #edf2f7;
+    padding-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.btn-submit {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    cursor: pointer;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.btn-submit:hover { background-color: #2980b9; }
+
+.btn-cancel {
+    color: #555;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.btn-cancel:hover { color: #222; }
+
+.action-buttons {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+}
+
+.btn-small-view { background-color: #2ecc71; color: white; padding: 6px 12px; border-radius: 4px; text-decoration: none; font-size: 13px; font-weight: 600; }
+.btn-small-edit { background-color: #3498db; color: white; padding: 6px 12px; border-radius: 4px; text-decoration: none; font-size: 13px; font-weight: 600; }
+.btn-small-delete { background-color: #e74c3c; color: white; border: none; padding: 6px 12px; border-radius: 4px; font-size: 13px; font-weight: 600; cursor: pointer; }

@@ -16,7 +16,7 @@ fun PaiementCard(
     onDownloadClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    // ✅ Formatage du montant : 15000 → "15 000"
+    // Formatage du montant : 15000 --> "15 000"
     val montantFormate = NumberFormat.getNumberInstance(Locale.FRANCE)
         .format(paiement.montant.toLong())
 

@@ -40,7 +40,7 @@ fun PaiementsScreen(
         viewModel.fetchPaiements(eleveId)
     }
 
-    // ✅ Téléchargement automatique sans dialogue
+    // Téléchargement auto
     LaunchedEffect(downloadState) {
         when (downloadState) {
             is Resource.Success -> {
@@ -91,7 +91,7 @@ fun PaiementsScreen(
                     val finance = (paiementsState as Resource.Success).data.data
 
                     Column(modifier = Modifier.fillMaxSize()) {
-                        // ✅ Carte récapitulative
+                        // Carte récapitulative
                         Card(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -164,17 +164,16 @@ fun PaiementsScreen(
     }
 }
 
-// ===== FONCTION DE TÉLÉCHARGEMENT =====
-
 /**
- * Sauvegarde le PDF dans le dossier Téléchargements
+ * Cette fonction permet de télécharger et de
+ * sauvegarder le PDF dans le dossier Téléchargements
  */
 private fun savePdfToDownloads(context: Context, responseBody: ResponseBody) {
     try {
         val fileName = "recu_paiement_${System.currentTimeMillis()}.pdf"
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            // ✅ Android 10+
+            // Pour les Android 10+
             val resolver = context.contentResolver
             val contentValues = ContentValues().apply {
                 put(MediaStore.MediaColumns.DISPLAY_NAME, fileName)
@@ -195,7 +194,7 @@ private fun savePdfToDownloads(context: Context, responseBody: ResponseBody) {
                 ).show()
             }
         } else {
-            // ✅ Android 9 et moins
+            // Pour les Android 9 et moins
             val downloadsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
             val file = File(downloadsDir, fileName)
             FileOutputStream(file).use { output ->

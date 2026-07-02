@@ -9,11 +9,11 @@ data class Eleve(
     @SerializedName("statut_scolaire") val statutScolaire: String?,
     @SerializedName("ecole_classe_id") val ecoleClasseId: Int?,
     val classe: Classe?,
-    @SerializedName("photo_url")  // ✅ Ce champ doit correspondre
+    @SerializedName("photo_url")
     val photoUrl: String? = null
 )
 
-// Petit conteneur plat pour le résumé de la route /eleve/{id}/resume
+// Petit conteneur pour le résumé de la route /eleve/{id}/resume
 data class EleveResume(
     val id: Int,
     val nom: String,

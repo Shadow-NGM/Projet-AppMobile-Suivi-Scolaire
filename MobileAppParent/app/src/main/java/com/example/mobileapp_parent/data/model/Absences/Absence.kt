@@ -7,17 +7,17 @@ data class Absence(
     @SerializedName("date_absence") val dateAbsence: String,
     val motif: String?,
     val justifie: Boolean,
-    @SerializedName("periode") val periode: String? = "journee",  // ✅ Rend nullable
-    @SerializedName("annee_scolaire") val anneeScolaire: String? = "2025-2026"  // ✅ Rend nullable
+    @SerializedName("periode") val periode: String? = "journee",
+    @SerializedName("annee_scolaire") val anneeScolaire: String? = "2025-2026"
 )
 
-// ✅ Fonction utilitaire sécurisée
+// Fonction utilitaire sécurisée
 fun Absence.getPeriodeLabel(): String {
     return when (periode?.lowercase()) {
         "matin" -> "☀️ Matin"
         "apres_midi" -> "🌙 Après-midi"
         "journee" -> "Journée entière"
-        null, "" -> "N/A"  // ✅ Gère le cas null
+        null, "" -> "N/A"  // On gère le cas null
         else -> "N/A"
     }
 }

@@ -1,0 +1,166 @@
+.cm-card {
+    max-width: 750px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eef2f5;
+}
+
+.cm-title {
+    margin-top: 0;
+    margin-bottom: 5px;
+    color: #2c3e50;
+    font-size: 22px;
+}
+
+.cm-subtitle {
+    color: #7f8c8d;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.cm-group {
+    margin-bottom: 20px;
+}
+
+.cm-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #4a5568;
+    font-size: 14px;
+}
+
+.cm-control {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #2d3748;
+    box-sizing: border-box;
+}
+
+.cm-control:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+.cm-section-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #2c3e50;
+    border-bottom: 2px solid #edf2f7;
+    padding-bottom: 6px;
+    margin: 25px 0 15px;
+}
+
+/* Tableau de saisie des matières */
+.matieres-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.matieres-table th {
+    background: #f8f9fa;
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 13px;
+    color: #4a5568;
+    font-weight: 600;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.matieres-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+}
+
+.matieres-table tr:hover {
+    background: #f8f9fa;
+}
+
+.matieres-table input[type="number"],
+.matieres-table select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #cbd5e0;
+    border-radius: 4px;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.matieres-table input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.cm-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #edf2f7;
+}
+
+.btn-cm-submit {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 11px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.btn-cm-submit:hover { background-color: #2980b9; }
+
+.btn-cm-cancel {
+    background-color: #95a5a6;
+    color: white;
+    text-decoration: none;
+    padding: 11px 24px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Index */
+.cm-wrapper { margin-top: 15px; }
+
+.badge-coef {
+    background: #e8f4fd;
+    color: #1d8cf8;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.badge-bareme {
+    background: #f3e5f5;
+    color: #8e24aa;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.btn-danger-sm {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-danger-sm:hover { background-color: #c0392b; }

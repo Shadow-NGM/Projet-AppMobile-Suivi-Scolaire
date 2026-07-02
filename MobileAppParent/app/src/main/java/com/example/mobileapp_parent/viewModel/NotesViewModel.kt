@@ -12,7 +12,6 @@ import kotlinx.coroutines.launch
 
 class NotesViewModel(private val repository: ParentRepository) : ViewModel() {
 
-    // null = pas encore chargé
     private val _notesState = MutableStateFlow<Resource<NotesResponse>?>(null)
     val notesState: StateFlow<Resource<NotesResponse>?> = _notesState.asStateFlow()
 

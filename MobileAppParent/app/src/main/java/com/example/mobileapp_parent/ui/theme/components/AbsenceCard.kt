@@ -18,7 +18,6 @@ fun AbsenceCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            // ✅ Première ligne : Date + Période
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
@@ -28,7 +27,6 @@ fun AbsenceCard(
                     style = MaterialTheme.typography.bodyLarge
                 )
 
-                // ✅ Affiche la période (Matin, Après-midi, Journée entière)
                 Text(
                     text = absence.getPeriodeLabel(),
                     style = MaterialTheme.typography.bodyMedium,
@@ -38,7 +36,6 @@ fun AbsenceCard(
 
             Spacer(modifier = Modifier.height(4.dp))
 
-            // ✅ Deuxième ligne : Statut + Motif
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween

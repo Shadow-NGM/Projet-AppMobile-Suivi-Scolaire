@@ -10,7 +10,7 @@ import com.example.mobileapp_parent.data.model.Parent.*
 import okhttp3.ResponseBody
 import retrofit2.Response
 
-// ✅ Le repository prend un ApiService en paramètre, PAS un Context
+// Le repository prend un ApiService en paramètre, PAS un Context
 class ParentRepository(private val apiService: ApiService) {
 
     suspend fun login(request: LoginRequest): Response<LoginResponse> {

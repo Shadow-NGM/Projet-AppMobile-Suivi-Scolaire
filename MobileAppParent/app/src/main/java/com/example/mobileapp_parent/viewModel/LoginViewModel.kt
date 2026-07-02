@@ -55,7 +55,7 @@ class LoginViewModel(private val repository: ParentRepository) : ViewModel() {
                         TokenManager(context).saveToken(token)
                     }
 
-                    // ✅ SAUVEGARDE DU STATUT POUR LA MAINACTIVITY
+                    // Sauvegarde du statut pour la MAINACTIVITY
                     TokenManager(context).savePasswordChanged(body.passwordChanged)
 
                     _loginState.value = Resource.Success(body)

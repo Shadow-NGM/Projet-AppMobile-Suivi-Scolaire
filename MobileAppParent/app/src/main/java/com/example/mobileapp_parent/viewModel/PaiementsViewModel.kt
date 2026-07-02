@@ -13,7 +13,6 @@ import okhttp3.ResponseBody
 
 class PaiementsViewModel(private val repository: ParentRepository) : ViewModel() {
 
-    // ✅ null = pas encore chargé
     private val _paiementsState = MutableStateFlow<Resource<PaiementsResponse>?>(null)
     val paiementsState: StateFlow<Resource<PaiementsResponse>?> = _paiementsState.asStateFlow()
 

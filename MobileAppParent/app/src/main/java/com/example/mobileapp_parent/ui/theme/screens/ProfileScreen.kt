@@ -32,7 +32,7 @@ fun ProfileScreen(
     val parentInfo by viewModel.parentInfo.collectAsStateWithLifecycle()
     val parentInfoState by viewModel.parentInfoState.collectAsStateWithLifecycle()
 
-    // ✅ Charger les infos du parent au démarrage
+    // On Charge les infos du parent au démarrage
     LaunchedEffect(Unit) {
         viewModel.fetchParentInfo()
     }
@@ -80,7 +80,7 @@ fun ProfileScreen(
 
                     Spacer(modifier = Modifier.height(16.dp))
 
-                    // ✅ Nom du parent (depuis ParentInfo)
+                    //  Nom du parent
                     Text(
                         text = "${parentInfo?.prenom ?: ""} ${parentInfo?.nom ?: "Parent"}",
                         style = MaterialTheme.typography.headlineSmall
@@ -88,14 +88,14 @@ fun ProfileScreen(
 
                     Spacer(modifier = Modifier.height(4.dp))
 
-                    // ✅ Email (depuis ParentInfo)
+                    // Affichage du mail (depuis ParentInfo)
                     Text(
                         text = parentInfo?.email ?: "email@exemple.com",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
 
-                    // ✅ Téléphone (depuis ParentInfo)
+                    // Affichage du numero de téléphone (depuis ParentInfo)
                     Text(
                         text = parentInfo?.telephone ?: "N/A",
                         style = MaterialTheme.typography.bodyMedium,
@@ -115,7 +115,7 @@ fun ProfileScreen(
                     .fillMaxWidth()
                     .padding(vertical = 8.dp)
                     .clickable {
-                        // ✅ Navigation vers ChangePassword avec isFirstLogin = false
+                        // On navigation vers ChangePassword avec isFirstLogin = false
                         navController.navigate(Screen.ChangePassword.createRoute(false))
                     },
                 elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
@@ -135,7 +135,7 @@ fun ProfileScreen(
                 }
             }
 
-            // Menu Déconnexion
+            // Menu de déconnexion
             Card(
                 modifier = Modifier
                     .fillMaxWidth()

@@ -42,7 +42,7 @@ class AbsencesGlobalViewModel(
                 enfants.forEach { eleve ->
                     val absencesResponse = repository.getAbsences(eleve.id)
                     if (absencesResponse.isSuccessful && absencesResponse.body() != null) {
-                        // ✅ Récupérer la liste des absences depuis AbsencesResponse
+                        // On récupère la liste des absences depuis AbsencesResponse
                         val absences = absencesResponse.body()!!.data
                         absences.forEach { absence ->
                             allAbsences.add(

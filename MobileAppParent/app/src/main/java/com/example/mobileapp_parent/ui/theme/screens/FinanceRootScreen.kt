@@ -86,7 +86,7 @@ fun FinanceRootScreen(
                             contentPadding = PaddingValues(16.dp),
                             verticalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
-                            // ✅ Récapitulatif global
+                            // Récapitulatif global
                             item {
                                 val totalScolarite = data.sumOf { it.fraisScolariteTotal }
                                 val totalPaye = data.sumOf { it.totalPaye }
@@ -144,7 +144,7 @@ fun FinanceRootScreen(
                                 }
                             }
 
-                            // ✅ Détails par enfant AVEC PHOTO
+                            // Détails par enfant
                             items(data) { finance ->
                                 Card(
                                     modifier = Modifier.fillMaxWidth(),
@@ -157,12 +157,11 @@ fun FinanceRootScreen(
                                     Column(
                                         modifier = Modifier.padding(16.dp)
                                     ) {
-                                        // ✅ En-tête enfant avec PHOTO
+                                        // En-tête
                                         Row(
                                             verticalAlignment = Alignment.CenterVertically,
                                             horizontalArrangement = Arrangement.spacedBy(12.dp)
                                         ) {
-                                            // ✅ PHOTO DE L'ENFANT
                                             Box(
                                                 modifier = Modifier
                                                     .size(48.dp)
@@ -200,7 +199,7 @@ fun FinanceRootScreen(
 
                                         Spacer(modifier = Modifier.height(8.dp))
 
-                                        // ✅ Stats financières
+                                        // Stats financières
                                         Row(
                                             modifier = Modifier.fillMaxWidth(),
                                             horizontalArrangement = Arrangement.SpaceBetween

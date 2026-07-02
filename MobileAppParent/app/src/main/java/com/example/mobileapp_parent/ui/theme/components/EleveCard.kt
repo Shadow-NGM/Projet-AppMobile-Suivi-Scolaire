@@ -26,7 +26,7 @@ fun EleveCard(
 ) {
     val context = LocalContext.current
 
-    // ✅ Traduction du statut scolaire
+    // Traduction du statut scolaire
     val statutLabel = when (eleve.statutScolaire) {
         "actif"     -> "Actif"
         "exclu"     -> "Exclu"
@@ -34,7 +34,6 @@ fun EleveCard(
         else        -> "N/A"
     }
 
-    // ✅ Couleur selon statut
     val statutColor = when (eleve.statutScolaire) {
         "actif"     -> MaterialTheme.colorScheme.primary
         "exclu"     -> MaterialTheme.colorScheme.error
@@ -55,7 +54,6 @@ fun EleveCard(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            // ✅ PHOTO DE L'ÉLÈVE
             Box(
                 modifier = Modifier
                     .size(60.dp)
@@ -74,7 +72,7 @@ fun EleveCard(
                         contentScale = ContentScale.Crop
                     )
                 } else {
-                    // ✅ Image par défaut si pas de photo
+                    // Image par défaut s'il n'y a pas de photo
                     Icon(
                         imageVector = Icons.Default.Person,
                         contentDescription = "Photo par défaut",
@@ -84,7 +82,6 @@ fun EleveCard(
                 }
             }
 
-            // ✅ INFOS DE L'ÉLÈVE
             Column(
                 modifier = Modifier.weight(1f)
             ) {

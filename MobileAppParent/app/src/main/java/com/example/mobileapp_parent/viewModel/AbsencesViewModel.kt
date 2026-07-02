@@ -12,7 +12,6 @@ import kotlinx.coroutines.launch
 
 class AbsencesViewModel(private val repository: ParentRepository) : ViewModel() {
 
-    // ✅ null = pas encore chargé
     private val _absencesState = MutableStateFlow<Resource<AbsencesResponse>?>(null)
     val absencesState: StateFlow<Resource<AbsencesResponse>?> = _absencesState.asStateFlow()
 

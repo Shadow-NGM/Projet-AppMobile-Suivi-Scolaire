@@ -28,7 +28,7 @@ class FinanceGlobalViewModel(
         _financeState.value = Resource.Loading
         viewModelScope.launch {
             try {
-                // 1. Récupérer les enfants du parent
+                // On récupère les enfants du parent
                 val enfantsResponse = repository.getEnfants()
                 if (!enfantsResponse.isSuccessful || enfantsResponse.body() == null) {
                     _financeState.value = Resource.Error("Impossible de récupérer les enfants")
@@ -37,7 +37,7 @@ class FinanceGlobalViewModel(
 
                 val enfants = enfantsResponse.body()!!.data
 
-                // 2. Pour chaque enfant, récupérer ses paiements
+                // Pour chaque enfant, on récupére ses paiements
                 val allFinances = mutableListOf<FinanceGlobal>()
                 for (eleve in enfants) {
                     val paiementsResponse = repository.getPaiements(eleve.id)
