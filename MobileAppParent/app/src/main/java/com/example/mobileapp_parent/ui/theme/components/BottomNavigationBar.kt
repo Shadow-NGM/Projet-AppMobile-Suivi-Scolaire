@@ -45,7 +45,7 @@ fun BottomNavigationBar(
                 onClick = {
                     if (!selected) {
                         navController.navigate(item.route) {
-                            // ✅ Évite de dupliquer les destinations
+                            // On évite de dupliquer les destinations
                             popUpTo(navController.graph.findStartDestination().id) {
                                 saveState = true
                             }

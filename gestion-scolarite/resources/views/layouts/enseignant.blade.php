@@ -11,7 +11,7 @@
 <div class="app-container">
 
     <aside class="app-sidebar">
-        <div class="sidebar-brand">Scolarité App</div>
+        <div class="sidebar-brand">ChildSchool</div>
 
         <ul class="sidebar-menu">
             <li class="sidebar-item {{ Route::is('enseignant.dashboard') ? 'active' : '' }}">

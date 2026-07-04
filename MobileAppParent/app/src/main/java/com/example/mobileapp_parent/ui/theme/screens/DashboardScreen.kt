@@ -96,7 +96,13 @@ fun DashboardScreen(
                         }
                     ) {
                         IconButton(onClick = {
-                            navController.navigate(Screen.Annonces.route)
+                            navController.navigate(Screen.Annonces.route){
+                                // On nettoie la pile pour éviter de bloquer le retour
+                                popUpTo(Screen.Dashboard.route) {
+                                    inclusive = false  // On garde le Dashboard dans la pile
+                                }
+                                launchSingleTop = true
+                            }
                         }) {
                             Icon(
                                 Icons.Default.Notifications,

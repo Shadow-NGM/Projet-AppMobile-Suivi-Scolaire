@@ -121,6 +121,18 @@
                     <span style="font-size: 13px; color: #666;">📧 Email : {{ $parent->email }} | 📞 Contact : {{ $parent->telephone }}</span>
                 </div>
                 <div>
+                    <form action="{{ route('eleves.parents.reset-password', [$eleve->id, $parent->id]) }}" 
+                        method="POST" 
+                        style="display: flex; gap: 5px; align-items: center;">
+                        @csrf
+                        @method('PUT')
+                        <input type="text" name="new_password" placeholder="Nouveau mot de passe" 
+                            style="padding: 5px; border: 1px solid #ddd; border-radius: 4px; font-size: 12px; width: 130px;" 
+                            required>
+                        <button type="submit" style="background: #f39c12; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px;">
+                            🔑 Réinitialiser
+                        </button>
+                    </form>
                     <form action="{{ route('eleves.parents.detach', [$eleve->id, $parent->id]) }}" method="POST" onsubmit="return confirm('Retirer l\'accès mobile de ce parent pour cet élève ?')">
                         @csrf
                         @method('DELETE')
@@ -161,6 +173,12 @@
                 <div class="form-group">
                     <label for="p_telephone" style="font-size: 12px; font-weight: bold;">Téléphone *</label>
                     <input type="text" id="p_telephone" name="telephone" class="form-control" placeholder="70000000" required style="padding: 8px;">
+                </div>
+                <div class="form-group">
+                    <label for="p_password" style="font-size: 12px; font-weight: bold;">Mot de passe</label>
+                    <input type="text" id="p_password" name="password" class="form-control" 
+                        placeholder="Laissez vide pour générer auto" style="padding: 8px;">
+                    <small style="font-size: 11px; color: #666;">Si vide, un mot de passe sera généré automatiquement</small>
                 </div>
             </div>
 

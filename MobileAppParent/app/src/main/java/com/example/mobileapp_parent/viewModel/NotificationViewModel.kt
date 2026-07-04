@@ -44,11 +44,11 @@ class NotificationViewModel(
             try {
                 val response = repository.marquerToutLu()
                 if (response.isSuccessful) {
-                    // Recharger après avoir tout marqué
+                    // On recharger après avoir tout marqué
                     fetchNotifications()
                 }
             } catch (e: Exception) {
-                // Gérer l'erreur
+
             }
         }
     }

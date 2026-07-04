@@ -149,9 +149,6 @@
         <div class="footer-left">
             <p>📅 Généré le {{ now()->format('d/m/Y à H:i') }}</p>
         </div>
-        <div class="footer-right">
-            <button onclick="window.print()" class="btn-imprimer">🖨️ Imprimer</button>
-        </div>
     </div>
 </div>
 @endsection

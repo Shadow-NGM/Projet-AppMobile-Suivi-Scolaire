@@ -137,6 +137,10 @@ Route::middleware(['auth', 'role:gestionnaire'])->prefix('gestionnaire')->group(
     Route::get('/annonces/creer', [AnnonceController::class, 'create'])->name('annonces.create');
     Route::post('/annonces/stocker', [AnnonceController::class, 'store'])->name('annonces.store');
     Route::delete('/annonces/{id}', [AnnonceController::class, 'destroy'])->name('annonces.destroy');
+
+    // Réinitialiser le mot de passe d'un parent
+    Route::put('/eleves/{eleveId}/parents/{parentId}/reset-password', [EleveController::class, 'resetParentPassword'])
+    ->name('eleves.parents.reset-password');
     
 });
 

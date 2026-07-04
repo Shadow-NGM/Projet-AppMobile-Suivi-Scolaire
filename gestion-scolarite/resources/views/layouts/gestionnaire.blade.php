@@ -15,7 +15,7 @@
         
         <aside class="app-sidebar">
             <div class="sidebar-brand">
-                Scolarité App
+                ChildSchool
             </div>
             
             <ul class="sidebar-menu">

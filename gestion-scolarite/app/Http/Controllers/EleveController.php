@@ -3,6 +3,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use App\Models\Eleve;
 use App\Models\EcoleClasse;
 use App\Models\User;
@@ -171,6 +172,26 @@ class EleveController extends Controller
     }
 
     /**
+     *  Fonction de réinitialiser de mot de passe d'un parent
+     */
+    public function resetParentPassword($eleveId, $parentId, Request $request)
+    {
+        $request->validate([
+            'new_password' => 'required|string|min:6',
+        ]);
+
+        $parent = User::findOrFail($parentId);
+        
+        // On met à jour le mot de passe
+        $parent->password = Hash::make($request->new_password);
+        $parent->password_changed = true; // On marque comme changé
+        $parent->save();
+
+        // Message de succès
+        return redirect()->back()->with('success', 'Mot de passe réinitialisé avec succès pour ' . $parent->name);
+    }
+
+    /**
      * Fonction pour associer ou créer un parent pour cet élève
      */
     public function attachParent(Request $request, $id)
@@ -183,32 +204,45 @@ class EleveController extends Controller
             'email' => 'required|email|max:255',
             'telephone' => 'required|string|max:255',
             'lien' => 'required|in:pere,mere,tuteur',
+            'password' => 'nullable|string|min:6',
         ]);
 
-        // 1. On Cherche si le parent existe déjà avec cet email
+        // Vérifier si le parent existe déjà
         $parent = User::where('email', $request->email)->first();
 
         if (!$parent) {
+            // Pour le nouveau parent : On crée un compte
+            if (empty($request->password)) {
+                $generatedPassword = Str::random(8);
+                $passwordToUse = $generatedPassword;
+                $message = "✅ Nouveau compte parent créé ! Mot de passe :{$generatedPassword}";
+            } else {
+                $passwordToUse = $request->password;
+                $message = "✅ Nouveau compte parent créé avec le mot de passe fourni !";
+            }
+            
             $parent = User::create([
                 'name' => $request->name,
                 'prenom' => $request->prenom,
                 'email' => $request->email,
                 'telephone' => $request->telephone,
                 'role' => 'parent',
-                'password' => Hash::make('password'), // Mot de passe par défaut
-                'password_changed' => false,
+                'password' => Hash::make($passwordToUse),
+                'password_changed' => $request->password ? true : false,
             ]);
+        } else {
+            // Si le parent existe: On ne touche pas au mot de passe
+            $message = '✅ Parent existant associé avec succès ! Son mot de passe reste inchangé.';
         }
 
-        // 2. On associe l'élève dans la table pivot
+        // Associer l'élève (si pas déjà associé)
         if (!$eleve->parents()->where('parent_id', $parent->id)->exists()) {
             $eleve->parents()->attach($parent->id, ['lien' => $request->lien]);
-            return redirect()->back()->with('success', 'Le compte parent a été associé avec succès à cet élève !');
+            return redirect()->back()->with('success', $message);
         }
 
         return redirect()->back()->withErrors(['error' => 'Ce parent est déjà associé à cet élève.']);
     }
-
     /**
      * Fonction de retrait du lien d'accès entre un parent et l'élève
      */

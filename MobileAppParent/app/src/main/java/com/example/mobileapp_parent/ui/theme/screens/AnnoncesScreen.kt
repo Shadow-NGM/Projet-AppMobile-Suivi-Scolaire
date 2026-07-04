@@ -15,6 +15,7 @@ import androidx.navigation.NavHostController
 import com.example.mobileapp_parent.ui.theme.components.AnnonceCard
 import com.example.mobileapp_parent.ui.theme.components.BottomNavigationBar
 import com.example.mobileapp_parent.ui.theme.components.TopBar
+import com.example.mobileapp_parent.ui.theme.navigation.Screen
 import com.example.mobileapp_parent.utils.Resource
 import com.example.mobileapp_parent.viewModel.AnnoncesViewModel
 
@@ -33,6 +34,12 @@ fun AnnoncesScreen(
         topBar = {
             TopBar(
                 title = "Annonces École",
+                onBackClick = {
+                    navController.navigate(Screen.Dashboard.route) {
+                        popUpTo(Screen.Dashboard.route) { inclusive = false }
+                        launchSingleTop = true
+                    }
+                }
             )
         },
         bottomBar = {
